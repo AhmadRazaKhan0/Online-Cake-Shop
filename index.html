@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍰 Sweet Bites · ultimate cake shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Moment.js + Timezone support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
+</head>
+
+<body class="light font-medium">
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <header>
+
+        <!-- LEFT: 🍰 Sweet Bites Logo -->
+
+        <div class="header-left">
+            <div class="logo" onclick="openOffers()" title="Click for Special Offers! 🎉">🍰 Sweet Bites</div>
+        </div>
+
+        <!-- CENTER: 9 Nav Options -->
+
+        <div class="header-center">
+            <button class="nav-btn" onclick="gotoSection('home')" id="nav-home">🏠 <span
+                    class="nav-label">Home</span></button>
+            <button class="nav-btn" onclick="gotoSection('recipes')" id="nav-recipes">📖 <span
+                    class="nav-label">Recipes</span></button>
+            <button class="nav-btn" onclick="gotoSection('cart')" id="nav-cart">🛒 <span
+                    class="nav-label">Cart</span></button>
+            <button class="nav-btn" onclick="gotoSection('orders')" id="nav-orders">🚚 <span
+                    class="nav-label">Orders</span></button>
+            <button class="nav-btn" onclick="gotoSection('wallet')" id="nav-wallet">👛 <span
+                    class="nav-label">Wallet</span></button>
+            <button class="nav-btn" onclick="gotoSection('compare')" id="nav-compare">⚖️ <span
+                    class="nav-label">Compare</span></button>
+            <button class="nav-btn" onclick="gotoSection('trivia')" id="nav-trivia">❓ <span
+                    class="nav-label">Trivia</span></button>
+
+            <!-- Others dropdown -->
+
+            <div class="dropdown" id="othersDropdown">
+                <button class="nav-btn" onclick="toggleDropdown()" id="othersBtn">
+                    ✨ <span class="nav-label">Others</span> <span class="caret" id="dropCaret">▾</span>
+                </button>
+                <div class="dropdown-menu" id="dropMenu">
+                    <button class="dropdown-item" onclick="gotoSection('wishlist');    closeDropdown()">❤️
+                        Wishlist</button>
+                    <button class="dropdown-item" onclick="gotoSection('addresses');   closeDropdown()">📇
+                        Addresses</button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="gotoSection('giftcards');   closeDropdown()">🎁 Gift
+                        Cards</button>
+                    <button class="dropdown-item" onclick="gotoSection('achievements');closeDropdown()">🏅
+                        Badges</button>
+                    <button class="dropdown-item" onclick="gotoSection('gallery');     closeDropdown()">📸
+                        Gallery</button>
+                </div>
+            </div>
+
+            <button class="nav-btn login-btn" id="loginBtn" onclick="showSection('login')">🔑 <span
+                    class="nav-label">Login</span></button>
+        </div>
+
+        <!-- RIGHT: Profile · Dark Mode · Notification -->
+
+        <div class="header-right">
+            <span id="userGreeting" class="greeting"></span>
+            <button class="hdr-btn" onclick="showSection('profile')" title="Profile">👤</button>
+            <button class="hdr-btn" onclick="toggleTheme()" title="Toggle dark/light mode">🌓</button>
+            <button class="hdr-btn" onclick="toggleNotifications()" title="Notifications" id="bellBtn">
+                🔔<span class="notif-dot" id="notifDot"></span>
+            </button>
+        </div>
+
+    </header>
+
+    <div id="notificationPanel" class="notification-panel">
+        <h4>🔔 Notifications</h4>
+        <div id="notificationList"></div>
+        <button class="btn small" onclick="clearNotifications()">Clear all</button>
+    </div>
+
+    <!-- ══ SPECIAL OFFERS MODAL (logo click) ══ -->
+
+    <div id="offersModal">
+        <div class="offers-box">
+            <button class="offers-close" onclick="closeOffers()">✕</button>
+            <div class="offers-title">🎉 Special Offers</div>
+            <div class="offers-subtitle">Today's hottest deals — limited time only!</div>
+
+            <!-- Promo Codes -->
+
+            <div class="promo-strip">
+                <div>
+                    <p style="font-weight:700; font-size:1rem;">🏷️ Promo Codes</p>
+                    <p style="font-size:0.82rem; opacity:0.7;">Apply at checkout for instant savings</p>
+                </div>
+                <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+                    <span class="promo-code-badge" onclick="copyCode('SPRING15')" title="Click to copy">SPRING15 — 15%
+                        OFF</span>
+                    <span class="promo-code-badge" onclick="copyCode('CAKE10')" title="Click to copy">CAKE10 — 10%
+                        OFF</span>
+                </div>
+            </div>
+
+            <!-- Featured Deals Grid -->
+
+            <div class="offer-grid" id="offerGrid"></div>
+
+            <!-- Banner deals -->
+
+            <div style="border-radius:18px; padding:1rem 1.4rem; margin-bottom:1rem; text-align:center;"
+                style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);" id="offerBanner"></div>
+
+            <div style="text-align:center; margin-top:0.5rem;">
+                <button class="btn" onclick="closeOffers(); showSection('home')">🛍️ Shop Now</button>
+                <button class="btn secondary" style="margin-left:0.5rem;" onclick="closeOffers()">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- HOME -->
+
+        <section id="home" class="section active">
+            <div class="hero hero-box" style="text-align: center; padding: 3rem 1rem;">
+                <h2 style="font-size: 2.5rem;">Delicious cakes, delivered with love 🍰</h2>
+                <p style="font-size: 1.3rem;">✨ fresh baked · custom designs · quick delivery</p>
+                <button class="btn" onclick="playSound('click'); showSection('signup')">🎁 order now →</button>
+            </div>
+            <div id="dailyDeal" class="promo-banner daily-deal-box"
+                style="text-align:center; padding:0.8rem; border-radius:40px; margin:1rem 2rem;"></div>
+            <div class="promo-banner spring-box"
+                style="text-align:center; padding:0.8rem; border-radius:40px; margin:1rem 2rem;">
+                <p>🎉 spring special: 15% off all chocolate cakes · use code SPRING15</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 search cakes..." onkeyup="filterCakes()">
+                <select id="categoryFilter" onchange="filterCakes()">
+                    <option value="">All categories</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="fruit">Fruit</option>
+                    <option value="classic">Classic</option>
+                    <option value="healthy">Healthy</option>
+                </select>
+            </div>
+            <div class="advanced-filters"
+                style="margin:1rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <label>Max price:</label>
+                    <input type="range" id="priceFilter" min="0" max="50" step="5" value="50"
+                        onchange="updatePriceLabel(); filterCakes()" style="width:120px; margin:0;">
+                    <span id="priceValue">$50</span>
+                </div>
+                <select id="dietFilter" onchange="filterCakes()">
+                    <option value="">All diets</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="gluten-free">Gluten-free</option>
+                </select>
+                <select id="ratingFilter" onchange="filterCakes()">
+                    <option value="0">Any rating</option>
+                    <option value="4">4+ stars</option>
+                    <option value="3">3+ stars</option>
+                </select>
+            </div>
+            <div
+                style="text-align:center; margin:1rem; display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
+                <button class="btn" onclick="playSound('click'); customizeCake()">✏️ Customize your cake</button>
+                <button class="btn secondary" onclick="playSound('click'); randomCake()">🎲 Surprise me</button>
+                <button class="btn secondary" onclick="showTipOfDay()">💡 Tip of day</button>
+                <button class="btn secondary" onclick="startCakeQuiz()">❓ Cake Quiz</button>
+            </div>
+            <h2 class="section-title">✨ today's favourites</h2>
+            <div id="cake-list" class="cake-grid"></div>
+            <h2 class="section-title">💬 customer testimonials</h2>
+            <div class="testimonials-grid" id="testimonials">
+                <div class="testimonial-card">⭐⭐⭐⭐⭐<p>"Best cake ever!" – Sarah</p>
+                </div>
+                <div class="testimonial-card">⭐⭐⭐⭐⭐<p>"Loved the customization." – Mike</p>
+                </div>
+                <div class="testimonial-card">⭐⭐⭐⭐⭐<p>"Quick delivery!" – Emma</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECIPES -->
+
+        <section id="recipes" class="section">
+            <h2 class="section-title">🧁 delicious cake recipes</h2>
+            <div id="recipeList" class="recipe-grid"></div>
+            <h2 class="section-title">📰 sweet articles & baking tips</h2>
+            <div id="articleList" class="article-grid"></div>
+            <div style="text-align:center; margin:1rem;">
+                <button class="btn" onclick="showRecipeBox()">📖 My Recipe Box</button>
+                <div id="recipeOfWeek" style="margin-top:1rem;"></div>
+            </div>
+        </section>
+
+        <!-- WISHLIST -->
+
+        <section id="wishlist" class="section">
+            <h2 class="section-title">❤️ your wishlist</h2>
+            <div style="text-align:center; margin:1rem;">
+                <button class="btn small" onclick="exportWishlist()">⬇️ Export</button>
+                <button class="btn small" onclick="importWishlist()">⬆️ Import</button>
+            </div>
+            <div id="wishlistContainer" class="wishlist-grid"></div>
+        </section>
+
+        <!-- WALLET -->
+
+        <section id="wallet" class="section">
+            <div class="wallet-container">
+                <div class="wallet-card">
+                    <h2>🪙 my wallet</h2>
+                    <p class="balance">💰 $<span id="walletBalance">0</span></p>
+                    <p class="points">⭐ points: <span id="pointsBalance">0</span> (100 pts = $5 off)</p>
+                    <div class="wallet-actions">
+                        <button class="btn" onclick="addFunds()">💵 add $10</button>
+                        <button class="btn secondary" onclick="spendFunds()">💸 spend $5</button>
+                    </div>
+                </div>
+                <div class="transaction-log">
+                    <h3>🕐 recent transactions</h3>
+                    <ul id="transactionList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CART -->
+
+        <section id="cart" class="section">
+            <h2 class="section-title"> your sweet cart</h2>
+            <div id="cartContainer" class="cart-container"></div>
+            <div class="cart-summary">
+                <p>subtotal: $<span id="cartSubtotal">0</span></p>
+                <p>discount: <span id="discountAmount">0</span>%</p>
+                <p>gift card: $<span id="giftCardDiscount">0</span></p>
+                <p>points used: <span id="pointsUsed">0</span></p>
+                <p><strong>total: $<span id="cartTotal">0</span></strong></p>
+                <div class="promo-box">
+                    <input type="text" id="promoCode" placeholder="promo code">
+                    <button class="btn small" onclick="applyPromo()">apply</button>
+                </div>
+                <div class="promo-box">
+                    <input type="text" id="giftCardCode" placeholder="gift card code">
+                    <button class="btn small" onclick="applyGiftCard()">apply</button>
+                </div>
+                <div class="delivery-options">
+                    <label>Delivery date:</label>
+                    <input type="date" id="deliveryDate">
+                </div>
+                <div class="gift-message">
+                    <label>Gift message (optional):</label>
+                    <textarea id="giftMessage" rows="2" placeholder="Write a message..."></textarea>
+                </div>
+                <div class="points-redemption">
+                    <label>Redeem points (100 = $5):</label>
+                    <input type="number" id="pointsToRedeem" min="0" step="100" value="0"
+                        onchange="updatePointsRedemption()">
+                </div>
+                <div class="tip-option">
+                    <label>Add tip:</label>
+                    <select id="tipAmount" onchange="updateTip()">
+                        <option value="0">No tip</option>
+                        <option value="2">$2</option>
+                        <option value="5">$5</option>
+                        <option value="10">$10</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+                    <button class="btn" onclick="checkout()">💳 checkout</button>
+                    <button class="btn secondary" onclick="clearCart()">🗑️ clear cart</button>
+                    <button class="btn secondary" onclick="printOrder()">🖨️ print</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDERS -->
+
+        <section id="orders" class="section">
+            <h2 class="section-title"> your orders</h2>
+            <div id="ordersList"></div>
+        </section>
+
+        <!-- PROFILE -->
+
+        <section id="profile" class="section">
+            <div class="profile-card">
+                <h2>🪪 profile</h2>
+                <div class="profile-field"><label>name</label><input type="text" id="profileName"
+                        placeholder="your name"></div>
+                <div class="profile-field"><label>email</label><input type="email" id="profileEmail"
+                        placeholder="email"></div>
+                <div class="profile-field"><label>birthday</label><input type="date" id="profileBirthday"></div>
+                <div class="profile-field"><label>points balance</label><input type="text" id="profilePoints" readonly>
+                </div>
+                <div class="profile-field"><label>loyalty tier</label><input type="text" id="profileTier" readonly>
+                </div>
+                <div class="profile-field" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <div style="flex:1;"><label>referral code</label><input type="text" id="referralCode" readonly>
+                    </div>
+                    <button class="btn small" style="margin-top:1.5rem;" onclick="copyReferral()">copy</button>
+                </div>
+                <div style="display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1rem;">
+                    <button class="btn" onclick="updateProfile()">💾 save</button>
+                    <button class="btn secondary" onclick="deleteAccount()">🗑️ delete account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADDRESS BOOK -->
+
+        <section id="addresses" class="section">
+            <h2 class="section-title">📇 address book</h2>
+            <div id="addressList"></div>
+            <div style="text-align:center; margin-top:1rem;">
+                <button class="btn" onclick="addAddress()">➕ add address</button>
+            </div>
+        </section>
+
+        <!-- GIFT CARDS -->
+
+        <section id="giftcards" class="section">
+            <h2 class="section-title">🎁 gift cards</h2>
+            <div class="auth-container">
+                <h3>buy a gift card</h3>
+                <input type="number" id="giftCardAmount" placeholder="amount ($)" min="1">
+                <input type="email" id="giftCardRecipient" placeholder="recipient email">
+                <button class="btn" style="margin-top:0.5rem;" onclick="buyGiftCard()">purchase</button>
+            </div>
+            <div id="giftCardList"></div>
+        </section>
+
+        <!-- COMPARE -->
+
+        <section id="compare" class="section">
+            <h2 class="section-title">⚖️ compare cakes</h2>
+            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:1rem;">
+                <select id="compare1">
+                    <option value="">Select cake</option>
+                </select>
+                <select id="compare2">
+                    <option value="">Select cake</option>
+                </select>
+                <button class="btn" onclick="compareCakes()">compare</button>
+            </div>
+            <div id="compareResult" class="compare-grid"></div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+
+        <section id="achievements" class="section">
+            <h2 class="section-title">🏅 your badges</h2>
+            <div id="badgeList" style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;"></div>
+        </section>
+
+        <!-- GALLERY -->
+
+        <section id="gallery" class="section">
+            <h2 class="section-title">📸 cake gallery</h2>
+            <div
+                style="text-align:center; margin:1rem; display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+                <input type="text" id="galleryUrl" placeholder="image URL"
+                    style="width:200px; border-radius:40px; border:1px solid #ffccda; padding:0.5rem 1rem;">
+                <input type="text" id="galleryCaption" placeholder="caption"
+                    style="width:150px; border-radius:40px; border:1px solid #ffccda; padding:0.5rem 1rem;">
+                <button class="btn small" onclick="addGalleryImage()">share</button>
+            </div>
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <!-- TRIVIA -->
+
+        <section id="trivia" class="section">
+            <h2 class="section-title">❓ cake trivia</h2>
+            <div id="triviaContainer" class="trivia-card" style="max-width:500px; margin:2rem auto;"></div>
+        </section>
+
+        <!-- LOGIN -->
+
+        <section id="login" class="section">
+            <div class="auth-container">
+                <h2> sign in</h2>
+                <input type="email" id="loginEmail" placeholder="email" required>
+                <input type="password" id="loginPassword" placeholder="password" required>
+                <button class="btn" style="margin-top:0.5rem;" onclick="login()">login</button>
+                <p style="margin-top:1rem;">new here? <a href="#" onclick="showSection('signup'); return false;">create
+                        account</a></p>
+            </div>
+        </section>
+
+        <!-- SIGNUP -->
+
+        <section id="signup" class="section">
+            <div class="auth-container">
+                <h2> create account</h2>
+                <input type="text" id="signupName" placeholder="full name" required>
+                <input type="email" id="signupEmail" placeholder="email" required>
+                <input type="password" id="signupPassword" placeholder="password" required>
+                <input type="text" id="signupReferral" placeholder="referral code (optional)">
+                <button class="btn" style="margin-top:0.5rem;" onclick="signup()">sign up</button>
+                <p style="margin-top:1rem;">already have an account? <a href="#"
+                        onclick="showSection('login'); return false;">log in</a></p>
+            </div>
+        </section>
+
+        <!-- ADMIN -->
+
+        <section id="admin" class="section">
+            <h2 class="section-title">🔧 admin panel</h2>
+            <div class="admin-card">
+                <h3>registered users</h3>
+                <div id="adminUserList" style="overflow-x:auto;"></div>
+                <div style="margin-top:1.5rem;">
+                    <h3>stats</h3>
+                    <p id="adminStats"></p>
+                </div>
+                <button class="btn secondary" style="margin-top:1rem;" onclick="showSection('home')">← back to
+                    shop</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL -->
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer id="mainFooter">
+        <div class="footer-inner">
+            <div class="footer-dt-wrap">
+                <div id="footerClock" class="footer-big-clock">--:--:-- --</div>
+                <div id="footerDate" class="footer-date-str">Loading…</div>
+                <div id="footerTZName" class="footer-tz-str"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+     AI CHATBOT — Smart Rule-Based Engine
+     Works fully offline, no API key needed
+     ========================================== -->
+
+    <div id="chatbot-icon" title="Chat with Cake Assistant">
+        <span style="font-size:28px; line-height:1;">🤖</span>
+    </div>
+    <div id="chatbot-modal">
+        <div
+            style="background:#ff8aad; color:white; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+            <span style="font-weight:700; font-size:1rem;">🤖 Cake Assistant</span>
+            <span id="close-chat" style="cursor:pointer; font-size:1.5rem; line-height:1; padding:0 4px;">&times;</span>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about cakes, recipes…">
+            <button id="send-chat">✈️</button>
+        </div>
+    </div>
+
+    <script src="main.mjs"></script>
+
+    <script src="apps.mjs"></script>
+
+</body>
+
+</html>
